@@ -34,6 +34,23 @@
 
 
 <script>
+
+// get the root element
+const root = document.documentElement;
+
+document.addEventListener('mousemove', (event) => {
+  // calculate transformation values
+  const smoothMove = 0.01;
+  const rotateX = (event.clientY - window.innerHeight / 2) * smoothMove;
+  const rotateY = (event.clientX - window.innerWidth / 2) * -smoothMove / 2;
+
+  // set CSS variables
+  root.style.setProperty('--rotate-x', `${rotateX}deg`);
+  root.style.setProperty('--rotate-y', `${rotateY}deg`);
+});
+
+
+
   tailwind.config = {
     theme: {
       extend: {
@@ -69,6 +86,22 @@
 </head>
 
 <style>
+
+
+
+.parallax-container {
+  /* use CSS variables calculated in JavaScript */
+  transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.05, 0.5, 0, 1);
+  will-change: transform;
+}
+
+.parallax-wrap {
+  perspective: 1000px;
+}
+
+
     body {
     font-family: "DM Sans", sans-serif;
   }
@@ -185,7 +218,7 @@
                 <a href="https://bloxnshop.mintlify.app/"  target="_blank" rel="noopener noreferrer" class="tracking-wider b-text brand-font">Documentation</a>
 
             <a href="https://www.roblox.com/games/16391477043/Asian-Supermarket-Simulator-BloxNShop" target="_blank" rel="noopener noreferrer"
-              class="inline-flex relative px-8 py-3 font-bold text-white rounded-lg group overflow-hidden hover:brightness-110 hover:-translate-x-[1px] hover:border-l-[0px] active:border-l-[2px] active:brightness-90 active:translate-y-[2px] duration-100">
+              class="b-border inline-flex relative px-8 py-3 font-bold rounded-lg group overflow-hidden hover:brightness-110 hover:-translate-x-[1px] hover:border-l-[0px] active:border-l-[2px] active:brightness-90 active:translate-y-[2px] duration-100">
               <!-- Glowing background effect -->
               <span
               
@@ -226,8 +259,8 @@
     </style>
 
     <div class="grid grid-cols-2 gap-4">
-      <div class="relative mt-6">
-        <img src="store_photo_1.png" alt="Background Image" class=" w-full object-cover rounded-xl">
+      <div class="relative mt-6 parallax-wrap">
+        <img src="store_photo_1.png" alt="Background Image" class="parallax-container w-full object-cover rounded-xl">
         <!-- <div class="absolute inset-0 bg-black bg-opacity-50"></div> -->
       </div>
 
