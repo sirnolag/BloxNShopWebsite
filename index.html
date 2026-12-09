@@ -96,6 +96,7 @@
   }
 
 
+
   /*brand colours */
 
   .b-background {
@@ -127,6 +128,13 @@
     background-color: #2B0934;
   }
 
+  .b-border {
+    border-color: #2B0934;
+  }
+
+  .b-border-white {
+    border-color: #FFFFFF;
+  }
 
 
 
@@ -152,7 +160,7 @@
 
 
     <!-- Mobile-Friendly Navbar -->
-    <nav x-data="{ isOpen: false }" class="relative overflow-hidden rounded-xl border border-blue-500/20">
+    <nav x-data="{ isOpen: false }" class="relative overflow-hidden rounded-xl border b-border">
       <!-- Animated Background -->
       <div class="absolute inset-0 brand-color  backdrop-blur-md"></div>
 
@@ -308,7 +316,7 @@
 
 
     <!-- Mobile-Friendly Navbar -->
-    <nav x-data="{ isOpen: false }" class="relative overflow-hidden rounded-xl">
+    <nav x-data="{ isOpen: false }" class="relative overflow-hidden rounded-xl border b-border">
       <!-- Animated Background -->
       <div class="absolute inset-0 brand-color  backdrop-blur-md"></div>
 
