@@ -3,15 +3,14 @@
 
 <head>
 
-<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BloxNShop" />
 <meta property="og:title" content="BloxNShop" />
 <meta property="og:description" content="BloxNShop Information & Stats." />
-<meta property="og:url" content="https://bloxnshop.com" />
 <meta property="og:image" content="https://bloxnshop.com/store_photo_1.png" />
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image" />
+<!-- <meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"> -->
 <meta name="theme-color" content="#66217A" />
+<meta name="twitter:card" content="summary_large_image" />
 
 
   <meta charset="UTF-8">
@@ -465,7 +464,8 @@ document.addEventListener('mousemove', (event) => {
       return num;
     }
 
-    fetch(`./game.php?universeId=${universeId}`)
+    function updateStats() {
+      fetch(`./game.php?universeId=${universeId}`)
       .then(response => {
         console.log("Status:", response.status);
         return response.json();
@@ -484,6 +484,11 @@ document.addEventListener('mousemove', (event) => {
       .catch(error => {
         console.error(error);
       });
+    }
+
+    updateStats()
+    setInterval(updateStats, 5000);
+
   </script>
 </body>
 
